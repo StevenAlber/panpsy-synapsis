@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Интерактивное выступление: Проект «СИНАПСИС»</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a202c;
+            color: #EAEAEA;
+        }
+        .header-glow {
+            text-shadow: 0 0 10px rgba(167, 139, 250, 0.7), 0 0 25px rgba(236, 72, 153, 0.5);
+        }
+        .card {
+            background-color: #2d3748;
+            border-radius: 0.5rem;
+            padding: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border: 1px solid #4a5568;
+        }
+        .highlight-box {
+            border: 2px solid #a78bfa;
+            background: rgba(167, 139, 250, 0.1);
+        }
+        .method-arrow {
+            font-size: 2.5rem;
+            color: #c4b5fd;
+            margin: 0.5rem 0;
+        }
+        .synapsis-axis {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .synapsis-axis:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(167, 139, 250, 0.4);
+        }
+        .link-button {
+            display: inline-block;
+            background-color: #8b5cf6;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.375rem;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            margin: 0.5rem;
+        }
+        .link-button:hover {
+            background-color: #7c3aed;
+        }
+        .lang-btn {
+            background-color: #2d3748;
+            color: #EAEAEA;
+            border: 1px solid #8b5cf6;
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            margin: 0 0.25rem;
+            transition: background-color 0.3s;
+            cursor: pointer;
+        }
+        .lang-btn.active, .lang-btn:hover {
+            background-color: #8b5cf6;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="container mx-auto px-4 sm:px-8 pt-4 flex justify-end">
+        <div>
+            <button id="lang-ru" class="lang-btn active">Русский</button>
+            <button id="lang-en" class="lang-btn">English</button>
+            <button id="lang-zh" class="lang-btn">中文</button>
+        </div>
+    </div>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center my-12">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-black header-glow tracking-tight uppercase" data-lang-key="title"></h1>
+            <p class="text-xl md:text-2xl text-[#a78bfa] mt-4 font-semibold" data-lang-key="subtitle"></p>
+            <div class="text-lg text-gray-400 mt-6 leading-relaxed" data-lang-key="author">
+            </div>
+        </header>
+
+        <section class="my-20 card max-w-5xl mx-auto">
+            <h2 class="text-3xl font-bold text-center text-[#c4b5fd] mb-8" data-lang-key="introTitle"></h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="text-lg leading-relaxed space-y-4" data-lang-key="introText">
+                </div>
+                <div class="text-center">
+                    <div class="text-8xl">🏛️</div>
+                    <p class="mt-4 text-xl font-bold" data-lang-key="anokhinLegacy"></p>
+                    <p class="text-gray-300" data-lang-key="anokhinText"></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="my-20 card max-w-5xl mx-auto text-center">
+            <h2 class="text-3xl font-bold text-[#c4b5fd] mb-4" data-lang-key="answerTitle"></h2>
+            <p class="text-xl max-w-3xl mx-auto mb-8" data-lang-key="answerText"></p>
+            
+            <div class="card highlight-box p-6">
+                <p class="text-2xl font-bold" data-lang-key="honestyStatement"></p>
+                <p class="text-xl mt-4" data-lang-key="architectMethod"></p>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center justify-center gap-8 mt-8">
+                <div class="text-center">
+                    <div class="text-6xl">👨‍💻</div>
+                    <h3 class="text-2xl font-bold mt-2" data-lang-key="humanArchitect"></h3>
+                    <p data-lang-key="humanArchitectDesc"></p>
+                </div>
+                <div class="method-arrow text-4xl font-bold">+</div>
+                <div class="text-center">
+                    <div class="text-6xl">🤖</div>
+                    <h3 class="text-2xl font-bold mt-2" data-lang-key="aiTool"></h3>
+                    <p data-lang-key="aiToolDesc"></p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="my-20 card max-w-5xl mx-auto">
+             <h2 class="text-3xl font-bold text-center text-[#c4b5fd] mb-8" data-lang-key="toolsTitle"></h2>
+             <p class="text-xl text-center max-w-3xl mx-auto mb-10" data-lang-key="toolsText"></p>
+             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-center">
+                <div class="card p-6">
+                    <h3 class="text-2xl font-bold" data-lang-key="pocTitle"></h3>
+                    <p class="mt-2 text-lg" data-lang-key="pocText"></p>
+                </div>
+                <div class="card p-6">
+                     <h3 class="text-2xl font-bold" data-lang-key="gciTitle"></h3>
+                    <p class="mt-2 text-lg" data-lang-key="gciText"></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="my-20 card max-w-5xl mx-auto">
+            <h2 class="text-3xl font-bold text-center text-[#c4b5fd] mb-4" data-lang-key="proposalTitle"></h2>
+            <p class="text-xl text-center max-w-3xl mx-auto mb-10" data-lang-key="proposalText"></p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="card synapsis-axis p-6">
+                     <div class="text-5xl mb-4">🔬</div>
+                    <h3 class="text-2xl font-bold" data-lang-key="axis1Title"></h3>
+                    <p class="mt-2" data-lang-key="axis1Text"></p>
+                </div>
+                <div class="card synapsis-axis p-6">
+                    <div class="text-5xl mb-4">🗺️</div>
+                    <h3 class="text-2xl font-bold" data-lang-key="axis2Title"></h3>
+                    <p class="mt-2" data-lang-key="axis2Text"></p>
+                </div>
+                <div class="card synapsis-axis p-6">
+                    <div class="text-5xl mb-4">🚀</div>
+                    <h3 class="text-2xl font-bold" data-lang-key="axis3Title"></h3>
+                    <p class="mt-2" data-lang-key="axis3Text"></p>
+                </div>
+            </div>
+             <p class="text-xl text-center mt-10 font-semibold" data-lang-key="sovereigntyPlatform"></p>
+        </section>
+
+    </main>
+    <footer class="text-center p-6 text-gray-400 max-w-5xl mx-auto">
+        <p class="text-2xl font-semibold text-white" data-lang-key="footerLine1"></p>
+        <p class="mt-4 text-xl" data-lang-key="footerLine2"></p>
+        <p class="mt-6 text-2xl font-bold text-[#c4b5fd]" data-lang-key="footerLine3"></p>
+        <p class="mt-8" data-lang-key="thankYou"></p>
+
+        <div class="mt-10">
+            <a href="https://kryonis.global/" target="_blank" class="link-button">KRYONIS Global</a>
+            <a href="https://portal.kryonis.global/" target="_blank" class="link-button">KRYONIS Portal</a>
+        </div>
+    </footer>
+
+    <script>
+        const translations = {
+            ru: {
+                title: "АРХИТЕКТУРА БУДУЩЕГО",
+                subtitle: "Панпсихистско-квантовые модели и когнитивный суверенитет",
+                author: `<p><strong>Докладчик:</strong> Стивен Альбер, стратегический архитектор</p><p>KRYONIS Sovereign Systems Limited (Гонконг)</p>`,
+                introTitle: "Введение: Поиск операционной системы для XXI века",
+                introText: `<p>Здравствуйте, уважаемые коллеги. Меня зовут Стивен Альбер. Я не математик и не физик. Я — стратегический архитектор. Моя задача — соединять идеи, технологии и системы в новые архитектуры будущего.</p><p>Моя заявленная тема — «Применение панпсихистско-квантовых моделей в сознательной экономике». Этот философский вопрос привел меня к фундаментальной инженерной задаче: какая вычислительная структура способна поддержать систему, где сознание является основой?</p>`,
+                anokhinLegacy: "Наследие П.К. Анохина",
+                anokhinText: `В поисках ответа я обратился к великому наследию российской науки. Теория функциональных систем академика Анохина показала, <span class="font-bold text-[#c4b5fd]">что</span> должна делать сознательная система. Но вопрос <span class="font-bold text-[#c4b5fd]">как</span> реализовать это в вычислительной среде оставался открытым.`,
+                answerTitle: "Ответ: Рефлексивная архитектура и «Метод Архитектора»",
+                answerText: "Сегодня я представляю ответ — формальную и вычислительно строгую модель, которая воплощает принципы Анохина в современном алгоритмическом языке.",
+                honestyStatement: "Я должен быть предельно честен: 95% вычислительной работы выполнено ИИ. Но 100% постановки, синтеза и ответственности — на мне.",
+                architectMethod: `Именно в этом состоит сила <span class="font-bold text-[#c4b5fd]">«Метода Архитектора»</span>.`,
+                humanArchitect: "Человек-Архитектор",
+                humanArchitectDesc: "Формулирует стратегию, задаёт критерии, несёт ответственность.",
+                aiTool: "ИИ-Инструмент",
+                aiToolDesc: "Генерирует гипотезы, строит модели, проверяет варианты.",
+                toolsTitle: "Практические инструменты: От философии к науке",
+                toolsText: "В рамках KRYONIS мы уже применяем эти подходы для создания практических инструментов, которые выводят обсуждение из чистой философии в область воспроизводимой науки.",
+                pocTitle: "Proof-of-Consciousness (PoC)",
+                pocText: "Протокол верификации сознательных состояний через резонансные взаимодействия, заменяющий вычислительные затраты когерентностью намерений.",
+                gciTitle: "Global Cognitive Index (GCI)",
+                gciText: "Метрика коллективного интеллекта, позволяющая квантифицировать уровень когнитивной когерентности сложных систем.",
+                proposalTitle: "Предложение: Проект «СИНАПСИС»",
+                proposalText: "После этой конференции я предлагаю создать закрытый международный консорциум «СИНАПСИС» — стратегический мозговой центр, работающий по «Методу Архитектора» и объединяющий лучшие силы России и БРИКС+.",
+                axis1Title: "1. Научный метод",
+                axis1Text: "Формализация идей Анохина, Фристона и современных теорий сознания в строгих вычислительных моделях.",
+                axis2Title: "2. Стратегическая разработка",
+                axis2Text: "Перевод этих моделей в национальные и отраслевые программы (ИИ, биоэкономика, когнитивные технологии).",
+                axis3Title: "3. Прикладные пилоты",
+                axis3Text: "Запуск прототипов в формате «человек + ИИ» для ускоренного решения конкретных задач.",
+                sovereigntyPlatform: "«СИНАПСИС» станет не только исследовательской площадкой, но и платформой когнитивного суверенитета.",
+                footerLine1: "Я глубоко убеждён: будущее принадлежит не тем, кто быстрее вычисляет, а тем, кто глубже понимает.",
+                footerLine2: "Рефлексивная архитектура и «Метод Архитектора» дают России шанс не догонять, а возглавить глобальную гонку за создание сознательных систем.",
+                footerLine3: "Вопрос не в том, будет ли создана такая платформа. Вопрос в том, кто сделает это первым.",
+                thankYou: "Спасибо."
+            },
+            en: {
+                title: "ARCHITECTURE OF THE FUTURE",
+                subtitle: "Panpsychist-Quantum Models and Cognitive Sovereignty",
+                author: `<p><strong>Speaker:</strong> Steven Alber, Strategic Architect</p><p>KRYONIS Sovereign Systems Limited (Hong Kong)</p>`,
+                introTitle: "Introduction: The Search for a 21st Century Operating System",
+                introText: `<p>Good morning, esteemed colleagues. My name is Steven Alber. I am not a mathematician or a physicist. I am a strategic architect. My task is to connect ideas, technologies, and systems into new architectures of the future.</p><p>My stated topic is "The Application of Panpsychist-Quantum Models in a Conscious Economy." This philosophical question led me to a fundamental engineering challenge: what computational structure can support a system where consciousness is the foundation?</p>`,
+                anokhinLegacy: "The Legacy of P.K. Anokhin",
+                anokhinText: `In search of an answer, I turned to the great heritage of Russian science. The Theory of Functional Systems by Academician Anokhin showed <span class="font-bold text-[#c4b5fd]">what</span> a conscious system must do. But the question of <span class="font-bold text-[#c4b5fd]">how</span> to implement this in a computational environment remained open.`,
+                answerTitle: "The Answer: Reflexive Architecture and 'The Architect's Method'",
+                answerText: "Today, I present the answer—a formal and computationally rigorous model that embodies Anokhin's principles in a modern algorithmic language.",
+                honestyStatement: "I must be perfectly honest: 95% of the computational work was performed by AI. But 100% of the problem-setting, synthesis, and responsibility is mine.",
+                architectMethod: `This is precisely the power of <span class="font-bold text-[#c4b5fd]">'The Architect's Method'</span>.`,
+                humanArchitect: "Human-Architect",
+                humanArchitectDesc: "Formulates strategy, sets criteria, bears responsibility.",
+                aiTool: "AI-Tool",
+                aiToolDesc: "Generates hypotheses, builds models, tests options.",
+                toolsTitle: "Practical Tools: From Philosophy to Science",
+                toolsText: "Within KRYONIS, we are already applying these approaches to create practical tools that move the discussion from pure philosophy into the realm of reproducible science.",
+                pocTitle: "Proof-of-Consciousness (PoC)",
+                pocText: "A protocol for verifying conscious states through resonant interactions, replacing computational costs with coherence of intent.",
+                gciTitle: "Global Cognitive Index (GCI)",
+                gciText: "A metric of collective intelligence that allows for the quantification of the cognitive coherence level of complex systems.",
+                proposalTitle: "Proposal: Project 'SYNAPSIS'",
+                proposalText: "After this conference, I propose the creation of a private international consortium, 'SYNAPSIS'—a strategic think tank operating on 'The Architect's Method' and uniting the best minds of Russia and BRICS+.",
+                axis1Title: "1. Scientific Method",
+                axis1Text: "Formalizing the ideas of Anokhin, Friston, and contemporary theories of consciousness into rigorous computational models.",
+                axis2Title: "2. Strategic Development",
+                axis2Text: "Translating these models into national and sectoral programs (AI, bioeconomy, cognitive technologies).",
+                axis3Title: "3. Applied Pilots",
+                axis3Text: "Launching 'human + AI' prototypes for the accelerated resolution of specific tasks.",
+                sovereigntyPlatform: "'SYNAPSIS' will become not just a research platform, but a platform for cognitive sovereignty.",
+                footerLine1: "I am deeply convinced: the future belongs not to those who compute fastest, but to those who understand deepest.",
+                footerLine2: "The Reflexive Architecture and 'The Architect's Method' give Russia a chance not to catch up, but to lead the global race to create conscious systems.",
+                footerLine3: "The question is not whether such a platform will be created. The question is who will do it first.",
+                thankYou: "Thank you."
+            },
+            zh: {
+                title: "未来架构",
+                subtitle: "泛心论-量子模型与认知主权",
+                author: `<p><strong>主讲人:</strong> 史蒂文·阿尔伯，战略架构师</p><p>KRYONIS Sovereign Systems Limited (香港)</p>`,
+                introTitle: "引言：寻求21世纪的操作系统",
+                introText: `<p>尊敬的各位同仁，上午好。我的名字是史蒂文·阿尔伯。我不是数学家，也不是物理学家。我是一名战略架构师。我的任务是将思想、技术和系统连接成未来的新架构。</p><p>我 заявленная 主题是“泛心论-量子模型在意识经济中的应用”。这个哲学问题引导我面临一个根本性的工程挑战：什么样的计算结构能够支撑一个以意识为基础的系统？</p>`,
+                anokhinLegacy: "П.К. 阿诺欣的遗产",
+                anokhinText: `为了寻找答案，我求助于俄罗斯科学的伟大遗产。阿诺欣院士的功能系统理论展示了有意识的系统<span class="font-bold text-[#c4b5fd]">应该</span>做什么。但在计算环境中<span class="font-bold text-[#c4b5fd]">如何</span>实现这一点的问号仍然存在。`,
+                answerTitle: "答案：自反思架构与“架构师方法”",
+                answerText: "今天，我将展示答案——一个形式化且计算严谨的模型，它以现代算法语言体现了阿诺欣的原则。",
+                honestyStatement: "我必须非常坦诚：95%的计算工作是由人工智能完成的。但是100%的问题设定、综合和责任由我承担。",
+                architectMethod: `这正是<span class="font-bold text-[#c4b5fd]">“架构师方法”</span>的力量所在。`,
+                humanArchitect: "人类架构师",
+                humanArchitectDesc: "制定战略，设定标准，承担责任。",
+                aiTool: "人工智能工具",
+                aiToolDesc: "生成假设，建立模型，测试选项。",
+                toolsTitle: "实用工具：从哲学到科学",
+                toolsText: "在KRYONIS，我们已经应用这些方法来创建实用工具，将讨论从纯粹的哲学带入可复制的科学领域。",
+                pocTitle: "意识证明 (PoC)",
+                pocText: "一种通过共振相互作用验证意识状态的协议，用意向的连贯性取代计算成本。",
+                gciTitle: "全球认知指数 (GCI)",
+                gciText: "一种集体智慧的度量标准，用于量化复杂系统的认知连贯水平。",
+                proposalTitle: "提案：“SYNAPSIS”项目",
+                proposalText: "本次会议后，我提议创建一个私密的国际财团“SYNAPSIS”——一个按照“架构师方法”运作的战略智囊团，联合俄罗斯和金砖国家的最优秀人才。",
+                axis1Title: "1. 科学方法",
+                axis1Text: "将阿诺欣、弗里斯顿和当代意识理论的思想形式化为严格的计算模型。",
+                axis2Title: "2. 战略发展",
+                axis2Text: "将这些模型转化为国家和行业计划（人工智能、生物经济、认知技术）。",
+                axis3Title: "3. 应用试点",
+                axis3Text: "以“人+人工智能”的形式启动原型，以加速解决具体任务。",
+                sovereigntyPlatform: "“SYNAPSIS”不仅将成为一个研究平台，而且将成为认知主权的平台。",
+                footerLine1: "我深信：未来不属于计算最快的人，而属于理解最深的人。",
+                footerLine2: "自反思架构和“架构师方法”为俄罗斯提供了一个机会，不是追赶，而是引领创造意识系统的全球竞赛。",
+                footerLine3: "问题不在于是否会创建这样一个平台。问题在于谁会第一个创建它。",
+                thankYou: "谢谢。"
+            }
+        };
+
+        const setLanguage = (lang) => {
+            document.documentElement.lang = lang;
+            const langData = translations[lang];
+            document.querySelectorAll('[data-lang-key]').forEach(el => {
+                const key = el.getAttribute('data-lang-key');
+                if (langData[key]) {
+                    el.innerHTML = langData[key];
+                }
+            });
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(`lang-${lang}`).classList.add('active');
+        };
+
+        document.getElementById('lang-ru').addEventListener('click', () => setLanguage('ru'));
+        document.getElementById('lang-en').addEventListener('click', () => setLanguage('en'));
+        document.getElementById('lang-zh').addEventListener('click', () => setLanguage('zh'));
+
+        window.addEventListener('DOMContentLoaded', () => {
+            setLanguage('ru');
+        });
+    </script>
+
+</body>
+</html>
